@@ -5,6 +5,12 @@
     --font-staatliches: "Staatliches", sans-serif;
 
     --color-brand-red: #A20000;
+
+    --color-ink-50:  #FAFAFB;
+    --color-ink-100: #F5F6F8;
+    --color-ink-200: #E4E6EB;
+    --color-ink-500: #606572;
+    --color-ink-900: #161A22;
 }
 
 html,
@@ -41,7 +47,7 @@ body {
 
 @keyframes rayaColor {
     to {
-        border-color: black;
+        border-color: #E4E6EB;
     }
 }
 
