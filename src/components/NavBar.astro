@@ -1,0 +1,70 @@
+---
+import { Picture } from "astro:assets";
+import { linksNav, logos } from "../const/linksNav.ts";
+import PhoneIcon from "./icons/PhoneIcon.astro";
+---
+
+<div class="header-wrapper fixed inset-x-0 z-50 flex justify-center">
+  <header
+    id="header-nav"
+    class="flex w-full items-center justify-between gap-6 max-w-6xl py-2.5 pl-6 pr-2.5 md:pl-15 md:pr-15"
+  >
+    <a href="/#" class="flex gap-3">
+      {logos.map(({ img, alt }, index) => (
+        <>
+          <Picture
+            src={img}
+            alt={alt}
+            formats={["avif", "webp"]}
+            widths={[60, 120, 180, 245]}
+            sizes="60px"
+            class="h-8 w-auto"
+          />
+          {index === 0 && <div class="raya border border-white"></div>}
+        </>
+      ))}
+    </a>
+    <nav class="hidden items-center gap-8 md:flex">
+      {linksNav.map(({ href, label }) => (
+        <a
+          href={href}
+          class="text-sm font-mediumtransition-colors hover:text-black"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <a
+      href="tel:3331224600"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex gap-2.5 items-center rounded-full bg-brand-red px-5 py-2 text-sm font-medium text-white
+             transition hover:bg-brand-red-700 hover:scale-95 active:scale-95"
+    >
+      <PhoneIcon styles="size-4" /> 33 3122 4600
+    </a>
+  </header>
+</div>
+
+<style>
+  .header-wrapper {
+    animation: slideInDown 1500ms ease-out;
+  }
+
+  @keyframes slideInDown {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-wrapper {
+      animation: none;
+    }
+  }
+</style>
