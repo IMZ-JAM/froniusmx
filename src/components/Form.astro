@@ -1,0 +1,449 @@
+---
+import ArrowRightIcon from "./icons/ArrowRightIcon.astro";
+import PhoneIcon from "./icons/PhoneIcon.astro";
+import MailIcon from "./icons/MailIcon.astro";
+import MessageIcon from "./icons/WhatsappIcon.astro";
+
+interface Props {
+  idPrefix?: string;
+  action?: string;
+  origen?: string;
+}
+
+const {
+  idPrefix = "cot",
+  action = "/enviar.php",
+  origen = "Red LTH Guadalajara",
+} = Astro.props;
+const id = (name: string) => `${idPrefix}-${name}`;
+---
+
+<section
+  id="formulario"
+  class="bg-ink-100 px-6 py-22 sm:px-20 sm:py-30 overflow-hidden rounded-4xl"
+>
+  <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-13">
+    <!-- Columna izquierda: info -->
+    <div class="flex flex-col w-full h-full lg:w-120 lg:h-159.5 gap-4.5 lg:text-left lg:gap-7 reveal">
+      <p class="bg-brand-red-50 font-bold text-brand-red-600 leading-4.5 rounded-2xl px-5 py-1 flex items-center gap-2.5 w-fit text-xs sm:text-base">
+        <MailIcon styles="" /> Hablemos de tu auto
+      </p>
+      <h2 class="font-bold text-4xl md:text-[52px] text-ink-900 tracking-[-3%] leading-[53.8px]">
+        Cuéntanos qué <br /> necesita tu auto.
+      </h2>
+      <p class="text-ink-500 lg:text-lg sm:text-left leading-6.75">
+        Elige cómo contactarnos. Te atendemos para resolver tus dudas y
+        solicitar tu servicio.
+      </p>
+      <div class="flex flex-col gap-6 pt-3">
+        <a
+          href="https://api.whatsapp.com/send/?phone=3331224600&text=Hola+Battery+Master+Guadalajara&type=phone_number&app_absent=0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl"
+        >
+          <MessageIcon styles="text-brand-red size-13 rounded-[14px] bg-brand-red-50 p-3" />
+
+          <div class="flex flex-col">
+            <p class="text-ink-900 font-bold text-[17px] leading-6.25">
+              Whatsapp
+            </p>
+          </div>
+        </a>
+        <a
+          href="tel:8123140012"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl"
+        >
+          <PhoneIcon styles="text-brand-red size-12 rounded-[14px] bg-brand-red-50 p-3" />
+
+          <div class="flex flex-col">
+            <p class="text-ink-900 font-bold text-[17px] leading-6.25">
+              Llámanos
+            </p>
+            <p class="text-[15px] lg:text-[15px] leading-5.5 text-ink-500">
+              81 2314 0012
+            </p>
+          </div>
+        </a>
+      </div>
+      <div class="pt-6 flex flex-col gap-3 w-full sm:text-left">
+        <p class="font-medium text-[14px] text-ink-500 leading-5.25">
+          Lun–sáb 8:00 AM a 8:00 PM · Dom 9:00 AM a 6:00 PM
+        </p>
+        <p class="text-ink-500 text-[15px] leading-5.5">
+          Servicio a domicilio solo en Guadalajara.
+          <br />
+          También te atendemos en sucursales.
+        </p>
+      </div>
+    </div>
+    <!-- Columna derecha: formulario -->
+    <div class="rounded-[28px] w-full lg:w-180 sm:h-auto bg-white backdrop-blur-xl p-8 sm:p-9 reveal">
+      <h2 class="text-[26px] font-bold text-ink-900 leading-9.75">
+        Solicita atención
+      </h2>
+      <p class="mt-2 text-sm text-ink-500 leading-5.25">
+        Déjanos tus datos y cuéntanos cómo podemos ayudarte.
+      </p>
+
+      <form
+        id={id("form")}
+        data-cot-form
+        class="mt-7 space-y-6"
+        method="POST"
+        action={action}
+        novalidate={false}
+      >
+        <!-- Metadatos ocultos -->
+        <input type="hidden" name="origen" value={origen} />
+        <!-- Honeypot anti-spam: un bot lo llena, un humano no lo ve -->
+        <div class="hidden" aria-hidden="true">
+          <label for={id("website")}>No llenar</label>
+          <input
+            type="text"
+            id={id("website")}
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-6">
+          <div>
+            <label
+              for={id("nombre")}
+              class="mb-1.5 block text-sm font-bold text-ink-900 leading-[19.5px]"
+            >
+              Nombre <span class="text-brand-red-600">*</span>
+            </label>
+            <input
+              class="field"
+              type="text"
+              id={id("nombre")}
+              name="nombre"
+              required
+              autocomplete="name"
+              placeholder="Tu nombre"
+            />
+          </div>
+          <div>
+            <label
+              for={id("correo")}
+              class="mb-1.5 block text-sm font-bold text-ink-900 leading-[19.5px]"
+            >
+              Correo electrónico <span class="text-brand-red-600">*</span>
+            </label>
+            <input
+              class="field"
+              type="email"
+              id={id("correo")}
+              name="correo"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+            />
+          </div>
+          <div>
+            <label
+              for={id("telefono")}
+              class="mb-1.5 block text-sm font-bold text-ink-900 leading-[19.5px]"
+            >
+              Teléfono <span class="text-brand-red-600">*</span>
+            </label>
+            <input
+              class="field"
+              type="tel"
+              this.value="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              minlength="10"
+              id={id("telefono")}
+              name="telefono"
+              required
+              autocomplete="tel"
+              placeholder="81 XXXX XXXX"
+              title="Introduce un numeró de teléfono valido"
+            />
+          </div>
+          <div>
+            <label
+              for={id("ciudad")}
+              class="mb-1.5 block text-sm font-bold text-ink-900 leading-[19.5px]"
+            >
+              Ciudad <span class="text-brand-red-600">*</span>
+            </label>
+            <input
+              class="field"
+              type="text"
+              id={id("ciudad")}
+              name="ciudad"
+              required
+              autocomplete="name"
+              placeholder="Ej. Guadalajara"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <label
+              for={id("capacidad")}
+              class="mb-1.5 block text-sm font-medium text-navy-900"
+            >
+              Producto
+            </label>
+            <select class="field" id={id("capacidad")} name="capacidad">
+              <option value="" selected disabled>
+                Selecciona
+              </option>
+              <!-- {pilas.map(({ sku }) => (
+                <option value={sku}>{sku}</option>
+              ))} -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label
+            for={id("comentarios")}
+            class="mb-1.5 block text-sm font-bold text-ink-900 leading-[19.5px]"
+          >
+            Mensaje
+          </label>
+          <textarea
+            class="field resize-none"
+            id={id("comentarios")}
+            name="comentarios"
+            rows="4"
+            placeholder="¿En qué podemos ayudarte?"
+          ></textarea>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-sm text-ink-500">
+          <input
+            type="checkbox"
+            name="privacidad"
+            value="1"
+            required
+            class="mt-0.5 h-4 w-4 rounded border-white/30 bg-transparent focus:ring-brand-red"
+          />
+          Doy mi consentimiento para que este sitio web almacene mi información
+          enviada para que puedan responder a mi consulta.
+        </label>
+
+        <div class="flex flex-col md:flex-row md:items-center gap- md:justify-between pt-3 gap-y-6">
+          <button
+            id="button-submit"
+            data-submit
+            type="submit"
+            class="group w-full btnSubmit mono flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3.5 font-semibold text-white transition-all hover:bg-brand-500 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          >
+            Enviar cotización
+            <ArrowRightIcon styles="sm:flex sm:group-hover:translate-x-10 sm:group-hover:-translate-y-10 sm:duration-200" />
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="form-msg" data-msg aria-live="polite" hidden></div>
+  </div>
+</section>
+
+<style>
+  @reference '../../src/styles/global.css';
+
+  .field {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #dde2e6;
+    background: white;
+    color: #606572;
+    padding: 0.7rem 16px;
+    font-size: 0.925rem;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+
+  .field::placeholder {
+    color: #606572;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: #d71920;
+  }
+
+  .field option {
+    background: white;
+    color: #d71920;
+  }
+
+  .form-msg {
+    @apply flex items-center md:fixed md:top-20 md:right-5 md:z-50 w-full max-w-sm p-4 text-center shadow-xs border;
+  }
+
+  .form-msg.success {
+    @apply rounded-xl border border-green-600 bg-green-600 backdrop-blur-xl p-3 sm:p-3 text-white text-center;
+  }
+
+  .form-msg.error {
+    @apply rounded-xl border border-brand-red bg-brand-red backdrop-blur-xl p-3 sm:p-3 text-white text-center;
+  }
+
+  /* @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes toast-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+    }
+  } */
+
+  .form-msg.success,
+  .form-msg.error {
+    animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .form-msg.is-leaving {
+    animation: toast-out 0.25s ease-in forwards;
+  }
+
+  . @media (prefers-reduced-motion: reduce) {
+    .form-msg.success,
+    .form-msg.error,
+    .form-msg.is-leaving {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function initializeCotForms() {
+    document
+      .querySelectorAll<HTMLFormElement>("form[data-cot-form]")
+      .forEach((form) => {
+        if (form.dataset.initialized === "true") return;
+
+        const msg = form
+          .closest("section")
+          ?.querySelector<HTMLElement>("[data-msg]");
+        const btn = form.querySelector<HTMLButtonElement>("[data-submit]");
+        if (!btn || !msg) return;
+
+        form.dataset.initialized = "true";
+        const btnHTML = btn.innerHTML;
+        const MSG_DURACION_MS = 4000;
+        const SALIDA_MS = 250; // debe coincidir con la duración de toast-out en el CSS
+
+        let msgTimeoutId: ReturnType<typeof setTimeout> | null = null;
+        let leaveTimeoutId: ReturnType<typeof setTimeout> | null = null;
+
+        function ocultarMensaje() {
+          if (msgTimeoutId) clearTimeout(msgTimeoutId);
+          if (leaveTimeoutId) clearTimeout(leaveTimeoutId);
+
+          msg.classList.add("is-leaving");
+
+          leaveTimeoutId = setTimeout(() => {
+            msg.hidden = true;
+            msg.classList.remove("is-leaving");
+          }, SALIDA_MS);
+        }
+
+        function mostrarMensaje(clase: "success" | "error", html: string) {
+          if (msgTimeoutId) clearTimeout(msgTimeoutId);
+          if (leaveTimeoutId) clearTimeout(leaveTimeoutId);
+
+          msg.hidden = false;
+          msg.innerHTML = html;
+          msg.className = "form-msg";
+          void msg.offsetWidth;
+          msg.className = `form-msg ${clase}`;
+
+          msgTimeoutId = setTimeout(ocultarMensaje, MSG_DURACION_MS);
+        }
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+
+          if (msgTimeoutId) clearTimeout(msgTimeoutId);
+          if (leaveTimeoutId) clearTimeout(leaveTimeoutId);
+          msg.classList.remove("is-leaving");
+          msg.hidden = true;
+
+          btn.disabled = true;
+          btn.textContent = "Enviando…";
+
+          try {
+            const datos = Object.fromEntries(new FormData(form).entries());
+            const res = await fetch(form.action, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(datos),
+            });
+            const respuesta: { success?: boolean; message?: string } =
+              await res.json();
+
+            if (!res.ok || respuesta.success !== true) {
+              throw new Error(
+                respuesta.message ??
+                  "El servidor no pudo procesar la solicitud.",
+              );
+            }
+
+            mostrarMensaje(
+              "success",
+              `<div class="icon-success inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-green-600 rounded">
+            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" ><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.917 9.724 16.5 19 7.5"></path></svg>
+            <span class="sr-only">Check icon</span>
+          </div>
+          <div class="ms-3 text-sm font-medium text-left text-white">
+            <p>¡Datos enviados con éxito 😃!Te contactaremos muy pronto.</p>
+          </div>`,
+            );
+            form.reset();
+          } catch (error) {
+            console.error(
+              "No se pudo enviar el formulario de contacto.",
+              error,
+            );
+            mostrarMensaje(
+              "error",
+              `<div class="icon-error inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-danger rounded">
+            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg>
+            <span class="sr-only">Error icon</span>
+          </div>
+          <div class="ms-3 text-sm font-medium text-left text-white">
+            <p>¡Algo salio mal 😢! Llámanos al 33 3122 4600.</p>
+          </div>`,
+            );
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = btnHTML;
+          }
+        });
+      });
+  }
+
+  document.addEventListener("astro:page-load", initializeCotForms);
+  initializeCotForms();
+</script>

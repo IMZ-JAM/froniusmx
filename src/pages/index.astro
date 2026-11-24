@@ -1,9 +1,16 @@
 ---
+import Beneficios from "../components/Beneficios.astro";
+import Form from "../components/Form.astro";
+import Intro from "../components/Intro.astro";
 import Video from "../components/Video.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Fronius México | Battery Master">
   <Video />
-  <main></main>
+  <main>
+    <Intro />
+    <Beneficios />
+    <Form />
+  </main>
 </Layout>
